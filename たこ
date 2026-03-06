@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>システム警告</title>
+    <style>
+        body { background-color: #000; color: white; font-family: sans-serif; overflow: hidden; }
+        /* 疑似ポップアップのスタイル */
+        .virus-popup {
+            position: absolute;
+            width: 300px;
+            background: #f0f0f0;
+            border: 2px solid #333;
+            color: #000;
+            padding: 10px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+            z-index: 9999;
+        }
+        .popup-header { background: #000080; color: white; padding: 2px 5px; font-weight: bold; cursor: move; }
+        .popup-body { padding: 10px; text-align: center; }
+        .warning-btn { background: #ccc; border: 1px solid #666; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-top: 20%;">
+        <h1>⚠️ 重大なシステムエラー ⚠️</h1>
+        <p>下のボタンを押して、スキャンを開始してください。</p>
+        <button class="warning-btn" onclick="startPrank()">スキャン開始</button>
+    </div>
+
+    <script>
+        function createPopup() {
+            const popup = document.createElement('div');
+            popup.className = 'virus-popup';
+            
+            // ランダムな位置に配置
+            const x = Math.random() * (window.innerWidth - 300);
+            const y = Math.random() * (window.innerHeight - 200);
+            popup.style.left = x + 'px';
+            popup.style.top = y + 'px';
+
+            popup.innerHTML = `
+                <div class="popup-header">警告: ウイルス検出</div>
+                <div class="popup-body">
+                    <p>トロイの木馬が検出されました！</p>
+                    <button class="warning-btn" onclick="this.parentElement.parentElement.remove()">OK</button>
+                </div>
+            `;
+            document.body.appendChild(popup);
+        }
+
+        function startPrank() {
+            // 0.2秒ごとにポップアップを50個生成する
+            let count = 0;
+            const interval = setInterval(() => {
+                createPopup();
+                count++;
+                if (count > 50) clearInterval(interval); // 50個で停止
+            }, 200);
+        }
+    </script>
+</body>
+</html>
